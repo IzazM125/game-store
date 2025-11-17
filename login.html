@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - GameZone</title>
+  <link rel="stylesheet" href="style2.css">
+  <link href="icon game/Web Design Tips_ Photo.jpeg" rel="icon">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Masuk ke GameZone</h2>
+    <form id="loginForm" action="#" method="POST">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" name="password" placeholder="********" required />
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="rememberMe"> Ingat Saya
+        </label>
+      </div>
+      <button type="submit" id="loginBtn">Masuk</button>
+      <p class="register-link">Belum punya akun? <a href="#">Daftar</a></p>
+      <div id="errorMessage" style="color: red; display: none;"></div>
+    </form>
+  </div>
+
+  <script>
+    // Enhanced login script with loading and remember me
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorMessage = document.getElementById('errorMessage');
+
+    loginForm.addEventListener('submit', async function(event) {
+      event.preventDefault(); // Prevent default form submission
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const rememberMe = document.getElementById('rememberMe').checked;
+      
+      // Clear previous errors
+      errorMessage.style.display = 'none';
+      errorMessage.textContent = '';
+      
+      // Basic validation
+      if (!email || !password) {
+        showError('Harap isi email dan kata sandi.');
+        return;
+      }
+      
+      // Show loading state
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Memproses...';
+      
+      try {
+        // Simulate API call (replace with real fetch)
+        const response = await simulateLogin(email, password);
+        
+        if (response.success) {
+          alert('Login berhasil! Mengalihkan ke toko game...');
+          if (rememberMe) {
+            localStorage.setItem('rememberedEmail', email);
+          }
+          // Redirect to game store
+          window.location.href = 'index2.html'; // Update to your game listing page
+        } else {
+          showError('Email atau kata sandi salah.');
+        }
+      } catch (error) {
+        showError('Terjadi kesalahan. Coba lagi.');
+        console.error('Login error:', error);
+      } finally {
+        // Reset button
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Masuk';
+      }
+    });
+
+    // Function to show errors
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+
+    // Simulate login function (replace with real API)
+    async function simulateLogin(email, password) {
+      // Fake delay for simulation
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Simple check: assume success if email contains '@' and password is at least 6 chars
+      if (email.includes('izazmaulana331@gmail.com') && password === "siapa_sangka") {
+        return { success: true };
+      } else {
+        return { success: false };
+      }
+    }
+
+    // Pre-fill email if remembered
+    window.addEventListener('DOMContentLoaded', () => {
+      const rememberedEmail = localStorage.getItem('rememberedEmail');
+      if (rememberedEmail) {
+        document.getElementById('email').value = rememberedEmail;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+  </script>
+</body>
+</html>

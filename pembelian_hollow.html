@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Code Purchase</title>
+    <link href="icon game/Web Design Tips_ Photo.jpeg" rel="icon">
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            text-align: center;
+            color: rgb(0, 255, 217);
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: #2a2a2a;
+            color: #ffffff;
+        }
+        .payment-fields {
+            display: none;
+        }
+        button {
+            padding: 12px;
+            background-color: rgb(0, 255, 217);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #00ffbf;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #333;
+            border-radius: 4px;
+            display: none;
+        }
+        .error {
+            color: #ff4444;
+        }
+        .success {
+            color: #44ff44;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Purchase Game Code</h1>
+        <form id="purchaseForm">
+            <label for="hollow-knights">Hollow Knight</label>
+            <br>
+            
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" required placeholder="your@email.com">
+            
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod" required>
+                <option value="">Select payment method</option>
+                <option value="credit-card">Credit Card</option>
+                <option value="ovo">OVO</option>
+                <option value="paypal">PayPal</option>
+            </select>
+            
+            <!-- Credit Card Fields -->
+            <div id="creditCardFields" class="payment-fields">
+                <label for="cardNumber">Card Number:</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                
+                <label for="expiry">Expiry Date (MM/YY):</label>
+                <input type="text" id="expiry" placeholder="12/25" maxlength="5">
+                
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" placeholder="123" maxlength="3">
+            </div>
+            
+            <!-- OVO Fields -->
+            <div id="ovoFields" class="payment-fields">
+                <label for="ovoPhone">OVO Phone Number:</label>
+                <input type="text" id="ovoPhone" placeholder="+62 812 3456 7890" maxlength="15">
+                
+                <label for="ovoPin">OVO PIN:</label>
+                <input type="password" id="ovoPin" placeholder="Enter your 6-digit PIN" maxlength="6">
+            </div>
+            
+            <!-- PayPal Fields (simplified) -->
+            <div id="paypalFields" class="payment-fields">
+                <label for="paypalEmail">PayPal Email:</label>
+                <input type="email" id="paypalEmail" placeholder="yourpaypal@email.com">
+            </div>
+            
+            <button type="submit">Purchase Code</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Show/hide payment fields based on selection
+        document.getElementById('paymentMethod').addEventListener('change', function() {
+            const method = this.value;
+            document.getElementById('creditCardFields').style.display = method === 'credit-card' ? 'block' : 'none';
+            document.getElementById('ovoFields').style.display = method === 'ovo' ? 'block' : 'none';
+            document.getElementById('paypalFields').style.display = method === 'paypal' ? 'block' : 'none';
+        });
+
+        document.getElementById('purchaseForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const gameSelect = document.getElementById('gameSelect').value;
+            const otherGame = document.getElementById('otherGame').value;
+            const email = document.getElementById('email').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            const resultDiv = document.getElementById('result');
+            
+            // Basic validation
+            if (!gameSelect || !email || !paymentMethod) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = 'Please fill in all required fields.';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            // Validate payment-specific fields
+            let isValid = true;
+            if (paymentMethod === 'credit-card') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiry = document.getElementById('expiry').value;
+                const cvv = document.getElementById('cvv').value;
+                if (!cardNumber || !expiry || !cvv) isValid = false;
+            } else if (paymentMethod === 'ovo') {
+                const ovoPhone = document.getElementById('ovoPhone').value;
+                const ovoPin = document.getElementById('ovoPin').value;
+                if (!ovoPhone || !ovoPin) isValid = false;
+            } else if (paymentMethod === 'paypal') {
+                const paypalEmail = document.getElementById('paypalEmail').value;
+                if (!paypalEmail) isValid = false;
+            }
+            
+            if (!isValid) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = 'Please complete the payment details.';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            // Mock payment processing
+            setTimeout(() => {
+                const gameCode = 'GAME-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                const gameName = gameSelect === 'other' ? otherGame : gameSelect.replace('-', ' ').toUpperCase();
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <p>Purchase successful via ${paymentMethod.replace('-', ' ').toUpperCase()}!</p>
+                    <p>Game: ${gameName}</p>
+                    <p>Your Game Code: <strong>${gameCode}</strong></p>
+                    <p>A confirmation email has been sent to ${email}.</p>
+                `;
+                resultDiv.style.display = 'block';
+                
+                // Reset form
+                document.getElementById('purchaseForm').reset();
+                // Hide all payment fields
+                document.querySelectorAll('.payment-fields').forEach(field => field.style.display = 'none');
+            }, 2000); // Simulate processing delay
+        });
+        
+        // Auto-format card number
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+        
+        // Auto-format expiry
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+        
+        // Auto-format OVO phone
+        document.getElementById('ovoPhone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.startsWith('62')) {
+                value = '+' + value.slice(0, 2) + ' ' + value.slice(2, 5) + ' ' + value.slice(5, 9) + ' ' + value.slice(9, 13);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

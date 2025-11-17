@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight - Game Trailer and Previews</title>
+    <link href="icon game/Web Design Tips_ Photo.jpeg" rel="icon">
+    <link rel="stylesheet" href="style2.css"/>
+    <style>
+        /* Inline styles for black background and white text; move to style2.css if preferred */
+        body {
+            background-color: rgb(21, 20, 20);
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        video, img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .gallery img {
+            width: calc(50% - 10px); /* Two images per row on larger screens */
+            min-width: 300px;
+        }
+        .details-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .details-section h4 {
+            margin-bottom: 10px;
+        }
+        .details-section p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .features-list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .features-list li {
+            margin-bottom: 10px;
+        }
+        .system-reqs {
+            margin-top: 20px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .purchase-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .purchase-button {
+            background-color: #00ff6e; /* Orange color for Hollow Knight theme */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .purchase-button:hover {
+            background-color: #cc5500;
+        }
+        @media (max-width: 768px) {
+            .gallery img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+    <div class="logo">🎮 GameZone</div>
+    <ul>
+      <li><a href="daftar_game.html">Game</a></li>
+      <li><a href="#promo">Promo</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+<br>
+    <div class="container">
+        <h3>Hollow Knight</h3>
+        
+        <!-- Video Trailer -->
+        <video controls width="1000" height="500" poster="preview game/priview_hollowknight_1.jpg">
+            <source src="traliler game/Hollow Knight_ Voidheart Edition Trailer.mp4" type="video/mp4">
+            Your browser does not support the video tag. <a href="trailer game/Hollow Knight_ Voidheart Edition Trailer.mp4">Download the trailer</a>
+        </video>
+        
+        <!-- Image Gallery -->
+        <div class="gallery">
+            <img src="preview game/priview_hollowknight_1.jpg" alt="Hollow Knight gameplay preview showing the knight exploring a dark cave" height="500" width="1000">
+            <img src="preview game/priview_hollowknight_2.jpg" alt="Hollow Knight screenshot of a boss battle in the fungal wastes" height="500" width="1000">
+            <img src="preview game/priview_hollowknight_3.jpg" alt="Hollow Knight image of the knight discovering ancient ruins" height="500" width="1000">
+            <img src="preview game/priview_hollowknight_4.jpg" alt="Hollow Knight preview of character upgrades and map exploration" height="500" width="1000">
+        </div>
+        
+        <!-- Game Details Section -->
+        <div class="details-section">
+            <h4>About the Game</h4>
+            <p>Hollow Knight is a critically acclaimed action-adventure game set in the decaying kingdom of Hallownest. As the Knight, you explore a vast underground world filled with mysteries, combat, and secrets. Uncover the history of Hallownest and face challenging bosses in this metroidvania-style experience.</p>
+            
+            <h4>Key Features</h4>
+            <ul class="features-list">
+                <li>Explore a vast, interconnected world with multiple biomes and hidden areas.</li>
+                <li>Engage in challenging combat against unique enemies and bosses.</li>
+                <li>Discover lore through environmental storytelling and NPC interactions.</li>
+                <li>Upgrade your abilities and customize your playstyle with charms and skills.</li>
+                <li>Enjoy a beautiful hand-drawn art style with atmospheric music.</li>
+                <li>Experience a deep, non-linear narrative with multiple endings.</li>
+            </ul>
+            
+            <h4>System Requirements</h4>
+            <div class="system-reqs">
+                <p><strong>Minimum:</strong></p>
+                <ul>
+                    <li>OS: Windows 7</li>
+                    <li>Processor: Intel Core 2 Duo E5200</li>
+                    <li>Memory: 4 GB RAM</li>
+                    <li>Graphics: GeForce 9800GTX+ (1GB)</li>
+                    <li>Storage: 2 GB available space</li>
+                </ul>
+                <p><strong>Recommended:</strong></p>
+                <ul>
+                    <li>OS: Windows 10</li>
+                    <li>Processor: Intel Core i5</li>
+                    <li>Memory: 8 GB RAM</li>
+                    <li>Graphics: GeForce GTX 650 Ti</li>
+                    <li>Storage: 2 GB available space</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Purchase Section -->
+        <div class="purchase-section">
+            <p>Ready to embark on your adventure? Purchase Hollow Knight now!</p>
+            <br>
+            <a href="pembelian_hollow.html" class="purchase-button" target="_blank">Buy</a>
+        </div>
+    </div>
+</body>
+</html>

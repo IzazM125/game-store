@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gift Card Form</title>
+<style>
+  body {
+    background-color: #470b7f;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 20px;
+  }
+  h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .gift-cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .card {
+    background-color: #2e1b52;
+    border-radius: 5px;
+    width: 180px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+  }
+  .cashback {
+    background-color: #43e6e6;
+    color: black;
+    font-weight: bold;
+    padding: 3px 8px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .card-header {
+    position: relative;
+  }
+  .card-content {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+  }
+  .card-content .title {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .card-content .region {
+    font-weight: 600;
+    font-size: 12px;
+    color: #25f7ff;
+  }
+  .card-content .price {
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: auto;
+  }
+  .card-content .cashback-info {
+    color: #44d117;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .card-content .likes {
+    font-size: 12px;
+    text-align: right;
+    color: #888;
+  }
+  .btn-view-all {
+    margin-top: 20px;
+    background-color: #3a1874;
+    color: #c7b4ff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .btn-view-all:hover {
+    background-color: #6429a8;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<h2>Gift Card terlaris</h2>
+
+<div class="gift-cards">
+
+  <div class="card">
+    <div class="card-header">
+      <img src="https://cdn1.codashop.com/S/content/mobile/60071/Discord-Nitro-3-Month-Gift-Card-IN-24.11.21.webp" alt="Discord Nitro" />
+      <div class="cashback">CASHBACK</div>
+    </div>
+    <div class="card-content">
+      <div class="title">Discord Nitro - 3 Month TRIAL Subscription Key...</div>
+      <div class="region">GLOBAL</div>
+      <div class="price">Rp 17.107,51</div>
+      <div class="cashback-info">11% Cashback</div>
+      <div class="likes">6126 ♥</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="https://cdn1.codashop.com/S/content/mobile/49909/Xbox-Game-Pass-Fr-1-Month-.webp" alt="Xbox Game Pass" />
+      <div class="cashback">CASHBACK</div>
+    </div>
+    <div class="card-content">
+      <div class="title">Xbox Game Pass Ultimate – 1 Month Subscription (Xbo...</div>
+      <div class="region" style="color:#ff4b4b;">INDIA</div>
+      <div class="price">Rp 139.551,16</div>
+      <div class="cashback-info">11% Cashback</div>
+      <div class="likes">24208 ♥</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="https://cdn1.codashop.com/S/content/mobile/49951/Xbox-Gift-Card-100-TRY.webp" alt="Xbox Live Gift Card 100 TRY" />
+      <div class="cashback">CASHBACK</div>
+    </div>
+    <div class="card-content">
+      <div class="title">Xbox Live Gift Card 100 TRY Xbox Live Key TURKEY</div>
+      <div class="region" style="color:#f22020;">TURKI</div>
+      <div class="price">Rp 41.519,35</div>
+      <div class="cashback-info">5% Cashback</div>
+      <div class="likes">5540 ♥</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="https://cdn1.codashop.com/S/content/mobile/59422/Roblox-1000-Robux-Key-Global.webp" alt="Roblox 1000 Robux" />
+      <div class="cashback">CASHBACK</div>
+    </div>
+    <div class="card-content">
+      <div class="title">Roblox - 1000 Robux Key GLOBAL.</div>
+      <div class="region" style="color:#00d523;">GLOBAL, EROPA</div>
+      <div class="price">Rp 224.127,62</div>
+      <div class="cashback-info">6% Cashback</div>
+      <div class="likes">8354 ♥</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img src="https://cdn1.codashop.com/S/content/mobile/49950/Xbox-Live-Gift-Card-25-TRY.webp" alt="Xbox Live Gift Card 25 TRY" />
+      <div class="cashback">CASHBACK</div>
+    </div>
+    <div class="card-content">
+      <div class="title">Xbox Live Gift Card 25 TRY Xbox Live Key TURKEY</div>
+      <div class="region" style="color:#f22020;">TURKI</div>
+      <div class="price">Rp 10.379,84</div>
+      <div class="cashback-info">5% Cashback</div>
+      <div class="likes">2401 ♥</div>
+    </div>
+  </div>
+
+</div>
+
+<button class="btn-view-all">Tampilkan semua</button>
+
+</body>
+</html>
